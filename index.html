@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOODGO | Хоол хүргэлт</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --orange: #ff642d;
+    --orange-dark: #ed4e1c;
+    --bg: #f8f8f8;
+    --card: #ffffff;
+    --text: #202020;
+    --muted: #777;
+    --border: #eeeeee;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    transition: .3s;
+}
+
+body.dark {
+    --bg: #151515;
+    --card: #222;
+    --text: #f5f5f5;
+    --muted: #aaa;
+    --border: #333;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+.container {
+    width: 90%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+/* HEADER */
+
+header {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    color: var(--orange);
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--text);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.nav-links a:hover {
+    color: var(--orange);
+}
+
+.nav-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.icon-btn {
+    background: var(--bg);
+    color: var(--text);
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 17px;
+}
+
+.cart-btn {
+    background: var(--orange);
+    color: white;
+    padding: 13px 18px;
+    border-radius: 12px;
+    font-weight: 700;
+}
+
+/* HERO */
+
+.hero {
+    margin-top: 35px;
+    min-height: 390px;
+    background: linear-gradient(110deg, #ff642d, #ff914d);
+    border-radius: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 55px;
+    color: white;
+    overflow: hidden;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 530px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-label {
+    background: rgba(255,255,255,.2);
+    display: inline-block;
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 58px);
+    line-height: 1.08;
+    font-weight: 900;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 15px;
+    line-height: 1.8;
+    opacity: .9;
+    margin-bottom: 25px;
+}
+
+.hero-btn {
+    background: white;
+    color: var(--orange);
+    padding: 15px 25px;
+    border-radius: 12px;
+    font-weight: 800;
+    transition: .2s;
+}
+
+.hero-btn:hover {
+    transform: translateY(-3px);
+}
+
+.hero-image {
+    width: 43%;
+    max-width: 440px;
+    border-radius: 50%;
+    filter: drop-shadow(0 20px 25px rgba(0,0,0,.2));
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* FEATURES */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 30px 0 55px;
+}
+
+.feature {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.feature-icon {
+    width: 48px;
+    height: 48px;
+    background: #fff0e9;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+.feature h3 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.feature p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* SECTION */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 23px;
+}
+
+.section-heading h2 {
+    font-size: 27px;
+    font-weight: 900;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+/* CATEGORIES */
+
+.categories {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    margin-bottom: 35px;
+}
+
+.category {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 13px 19px;
+    border-radius: 13px;
+    white-space: nowrap;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.category.active,
+.category:hover {
+    background: var(--orange);
+    color: white;
+    border-color: var(--orange);
+}
+
+/* SEARCH */
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 14px 18px;
+    border-radius: 13px;
+    width: 300px;
+}
+
+.search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 13px;
+}
+
+/* PRODUCTS */
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-bottom: 70px;
+}
+
+.product {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    overflow: hidden;
+    transition: .25s;
+}
+
+.product:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(0,0,0,.08);
+}
+
+.product-image {
+    height: 185px;
+    position: relative;
+    overflow: hidden;
+    background: #eee;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.product:hover img {
+    transform: scale(1.07);
+}
+
+.badge {
+    position: absolute;
+    top: 13px;
+    left: 13px;
+    background: var(--orange);
+    color: white;
+    padding: 7px 10px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.product-info {
+    padding: 17px;
+}
+
+.product-info h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.product-description {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+    min-height: 35px;
+}
+
+.product-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+}
+
+.price {
+    color: var(--orange);
+    font-size: 16px;
+    font-weight: 900;
+}
+
+.add-btn {
+    background: var(--orange);
+    color: white;
+    width: 37px;
+    height: 37px;
+    border-radius: 11px;
+    font-size: 22px;
+    transition: .2s;
+}
+
+.add-btn:hover {
+    background: var(--orange-dark);
+    transform: scale(1.08);
+}
+
+/* PROMO */
+
+.promo {
+    background: #242424;
+    color: white;
+    padding: 40px;
+    border-radius: 22px;
+    margin-bottom: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.promo h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.promo p {
+    color: #ccc;
+    font-size: 13px;
+}
+
+.promo span {
+    color: #ff8a4d;
+}
+
+.promo-icon {
+    font-size: 75px;
+}
+
+/* CART */
+
+.cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.5);
+    z-index: 200;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+}
+
+.cart-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.cart-panel {
+    position: fixed;
+    right: -450px;
+    top: 0;
+    width: 400px;
+    max-width: 100%;
+    height: 100%;
+    background: var(--card);
+    z-index: 201;
+    padding: 25px;
+    transition: .3s;
+    overflow-y: auto;
+}
+
+.cart-panel.open {
+    right: 0;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.cart-header h2 {
+    font-size: 22px;
+}
+
+.close-cart {
+    background: var(--bg);
+    color: var(--text);
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.cart-item img {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.cart-item-info {
+    flex: 1;
+}
+
+.cart-item-info h4 {
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.cart-item-info p {
+    color: var(--orange);
+    font-weight: 800;
+    font-size: 13px;
+}
+
+.quantity {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 7px;
+}
+
+.quantity button {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--text);
+    font-weight: 800;
+}
+
+.remove-btn {
+    color: #ef4444;
+    background: transparent;
+    font-size: 17px;
+}
+
+.cart-total {
+    margin-top: 25px;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.total-row.final {
+    font-size: 19px;
+    font-weight: 900;
+    color: var(--orange);
+}
+
+.checkout-btn {
+    width: 100%;
+    background: var(--orange);
+    color: white;
+    padding: 16px;
+    border-radius: 12px;
+    font-weight: 800;
+    margin-top: 12px;
+}
+
+.empty-cart {
+    text-align: center;
+    color: var(--muted);
+    padding: 50px 10px;
+}
+
+/* CHECKOUT */
+
+.checkout {
+    background: var(--bg);
+    border-radius: 15px;
+    padding: 15px;
+    margin-top: 20px;
+    display: none;
+}
+
+.checkout h3 {
+    margin-bottom: 13px;
+}
+
+.checkout input,
+.checkout textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin-bottom: 10px;
+    background: var(--card);
+    color: var(--text);
+    outline: none;
+}
+
+.checkout textarea {
+    resize: vertical;
+    min-height: 65px;
+}
+
+.checkout button {
+    width: 100%;
+    background: #222;
+    color: white;
+    padding: 13px;
+    border-radius: 9px;
+    font-weight: 700;
+}
+
+/* FOOTER */
+
+footer {
+    background: #202020;
+    color: white;
+    padding: 45px 0;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.footer-content p {
+    color: #aaa;
+    font-size: 13px;
+    margin-top: 10px;
+    line-height: 1.7;
+}
+
+.footer-links {
+    display: flex;
+    gap: 25px;
+}
+
+.footer-links a {
+    color: #ddd;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 950px) {
+    .products {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .hero {
+        padding: 35px;
+    }
+}
+
+@media(max-width: 650px) {
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .product-image {
+        height: 135px;
+    }
+
+    .product-info {
+        padding: 12px;
+    }
+
+    .hero {
+        padding: 30px 23px;
+        min-height: 480px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-image {
+        width: 75%;
+        align-self: center;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .promo {
+        padding: 25px;
+    }
+
+    .promo h2 {
+        font-size: 23px;
+    }
+
+    .promo-icon {
+        font-size: 45px;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .navbar {
+        height: 65px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container navbar">
+
+        <div class="logo">FOOD<span>GO.</span></div>
+
+        <nav class="nav-links">
+            <a href="#">Нүүр</a>
+            <a href="#menu">Хоолны цэс</a>
+            <a href="#about">Бидний тухай</a>
+            <a href="#contact">Холбоо барих</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button class="icon-btn" onclick="toggleTheme()">☀️</button>
+            <button class="cart-btn" onclick="openCart()">🛒 <span id="cartCount">0</span></button>
+        </div>
+
+    </div>
+</header>
+
+
+<main class="container">
+
+    <section class="hero">
+
+        <div class="hero-content">
+            <div class="hero-label">🔥 ӨНӨӨДРИЙН ОНЦГОЙ САНАЛ</div>
+
+            <h1>Амттай хоол<br>таны үүдэнд!</h1>
+
+            <p>
+                Дуртай хоолоо сонгоод хэдхэн товшилтоор
+                захиалаарай. FOODGO таны хоолыг хурдан,
+                найдвартай хүргэнэ.
+            </p>
+
+            <button class="hero-btn" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+                Хоол захиалах →
+            </button>
+        </div>
+
+        <img class="hero-image"
+        src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700"
+        alt="Burger">
+
+    </section>
+
+
+    <section class="features">
+
+        <div class="feature">
+            <div class="feature-icon">🚀</div>
+            <div>
+                <h3>Хурдан хүргэлт</h3>
+                <p>30-45 минутын дотор</p>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🥗</div>
+            <div>
+                <h3>Шинэхэн бүтээгдэхүүн</h3>
+                <p>Чанартай орц найрлага</p>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">💳</div>
+            <div>
+                <h3>Хялбар захиалга</h3>
+                <p>Энгийн бөгөөд ойлгомжтой</p>
+            </div>
+        </div>
+
+    </section>
+
+
+    <section id="menu">
+
+        <div class="section-heading">
+            <div>
+                <h2>Манай хоолны цэс 🍽️</h2>
+                <p>Өөрийн дуртай хоолоо сонгоорой.</p>
+            </div>
+
+            <div class="search-box">
+                🔍
+                <input type="text" id="searchInput"
+                placeholder="Хоол хайх..."
+                oninput="searchProducts()">
+            </div>
+        </div>
+
+
+        <div class="categories">
+            <button class="category active" onclick="filterCategory('all',this)">🍽️ Бүгд</button>
+            <button class="category" onclick="filterCategory('burger',this)">🍔 Бургер</button>
+            <button class="category" onclick="filterCategory('pizza',this)">🍕 Пицца</button>
+            <button class="category" onclick="filterCategory('chicken',this)">🍗 Тахиа</button>
+            <button class="category" onclick="filterCategory('mongolian',this)">🥟 Монгол хоол</button>
+            <button class="category" onclick="filterCategory('noodles',this)">🍜 Гоймон</button>
+            <button class="category" onclick="filterCategory('drink',this)">🥤 Ундаа</button>
+            <button class="category" onclick="filterCategory('dessert',this)">🍰 Амттан</button>
+        </div>
+
+
+        <div class="products" id="productList"></div>
+
+    </section>
+
+
+    <section class="promo" id="about">
+        <div>
+            <h2>Эхний захиалгадаа<br><span>10% хөнгөлөлт</span> аваарай!</h2>
+            <p>FOODGO-той хамт амттай өдрийг эхлүүлээрэй.</p>
+        </div>
+
+        <div class="promo-icon">🍔</div>
+    </section>
+
+</main>
+
+
+<footer id="contact">
+    <div class="container footer-content">
+
+        <div>
+            <div class="logo">FOODGO.</div>
+            <p>Амттай хоолыг таны үүдэнд.<br>Хурдан, хялбар, найдвартай.</p>
+        </div>
+
+        <div>
+            <h3>Холбоо барих</h3>
+            <p>📞 7777-7777</p>
+            <p>📍 Улаанбаатар, Монгол</p>
+            <p>✉️ foodgo@example.com</p>
+        </div>
+
+        <div>
+            <h3>Биднийг дагаарай</h3>
+            <p>Facebook · Instagram · TikTok</p>
+        </div>
+
+    </div>
+</footer>
+
+
+<!-- CART -->
+
+<div class="cart-overlay" id="overlay" onclick="closeCart()"></div>
+
+<div class="cart-panel" id="cartPanel">
+
+    <div class="cart-header">
+        <h2>🛒 Таны сагс</h2>
+        <button class="close-cart" onclick="closeCart()">×</button>
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div class="cart-total" id="cartTotal" style="display:none;">
+
+        <div class="total-row">
+            <span>Бүтээгдэхүүний үнэ</span>
+            <span id="subtotal">0₮</span>
+        </div>
+
+        <div class="total-row">
+            <span>Хүргэлтийн төлбөр</span>
+            <span id="delivery">5,000₮</span>
+        </div>
+
+        <div class="total-row final">
+            <span>Нийт төлбөр</span>
+            <span id="total">0₮</span>
+        </div>
+
+        <button class="checkout-btn" onclick="showCheckout()">
+            Захиалга хийх →
+        </button>
+
+    </div>
+
+    <div class="checkout" id="checkout">
+        <h3>📦 Хүргэлтийн мэдээлэл</h3>
+
+        <input type="text" id="customerName" placeholder="Таны нэр">
+        <input type="tel" id="customerPhone" placeholder="Утасны дугаар">
+        <textarea id="customerAddress" placeholder="Хүргүүлэх хаяг"></textarea>
+
+        <button onclick="placeOrder()">Захиалга баталгаажуулах</button>
+    </div>
+
+</div>
+
+
+<script>
+
+const products = [
+
+    {
+        id:1,
+        name:"Classic Burger",
+        category:"burger",
+        price:14500,
+        description:"Үхрийн мах, бяслаг, шинэ ногоо.",
+        image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500",
+        badge:"BEST SELLER"
+    },
+
+    {
+        id:2,
+        name:"Double Cheese Burger",
+        category:"burger",
+        price:18500,
+        description:"Давхар мах, давхар бяслаг.",
+        image:"https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=500",
+        badge:"POPULAR"
+    },
+
+    {
+        id:3,
+        name:"Pepperoni Pizza",
+        category:"pizza",
+        price:28000,
+        description:"Pepperoni, mozzarella, tomato sauce.",
+        image:"https://images.unsplash.com/photo-1628840042765-356cda07504e?w=500",
+        badge:"HOT"
+    },
+
+    {
+        id:4,
+        name:"Cheese Pizza",
+        category:"pizza",
+        price:25000,
+        description:"Төрөл бүрийн бяслагтай пицца.",
+        image:"https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=500"
+    },
+
+    {
+        id:5,
+        name:"Fried Chicken",
+        category:"chicken",
+        price:19000,
+        description:"Шаржигнуур тахиа, тусгай соус.",
+        image:"https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=500",
+        badge:"NEW"
+    },
+
+    {
+        id:6,
+        name:"Chicken Wings",
+        category:"chicken",
+        price:16500,
+        description:"Амтат соустай тахианы далавч.",
+        image:"https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=500"
+    },
+
+    {
+        id:7,
+        name:"Бууз",
+        category:"mongolian",
+        price:14000,
+        description:"Уламжлалт монгол бууз.",
+        image:"https://images.unsplash.com/photo-1563245372-f21724e3856d?w=500"
+    },
+
+    {
+        id:8,
+        name:"Хуушуур",
+        category:"mongolian",
+        price:12000,
+        description:"Шаржигнуур амттай хуушуур.",
+        image:"https://images.unsplash.com/photo-1547592180-85f173990554?w=500"
+    },
+
+    {
+        id:9,
+        name:"Chicken Noodles",
+        category:"noodles",
+        price:15500,
+        description:"Тахианы махтай халуун гоймон.",
+        image:"https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=500"
+    },
+
+    {
+        id:10,
+        name:"Ramen",
+        category:"noodles",
+        price:18000,
+        description:"Япон загварын амтат рамен.",
+        image:"https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=500"
+    },
+
+    {
+        id:11,
+        name:"Fresh Orange Juice",
+        category:"drink",
+        price:6500,
+        description:"Шинэхэн жүржийн шүүс.",
+        image:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500"
+    },
+
+    {
+        id:12,
+        name:"Iced Coffee",
+        category:"drink",
+        price:7500,
+        description:"Мөстэй сүүтэй кофе.",
+        image:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500"
+    },
+
+    {
+        id:13,
+        name:"Chocolate Cake",
+        category:"dessert",
+        price:9500,
+        description:"Зөөлөн шоколадтай бялуу.",
+        image:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500"
+    },
+
+    {
+        id:14,
+        name:"Strawberry Dessert",
+        category:"dessert",
+        price:11000,
+        description:"Гүзээлзгэнэтэй амттан.",
+        image:"https://images.unsplash.com/photo-1488477181946-6428a0291777?w=500"
+    }
+
+];
+
+let cart = [];
+let currentCategory = "all";
+
+const productList = document.getElementById("productList");
+
+function formatPrice(price) {
+    return price.toLocaleString("en-US") + "₮";
+}
+
+function renderProducts(list = products) {
+
+    productList.innerHTML = "";
+
+    if(list.length === 0) {
+        productList.innerHTML =
+        "<p style='grid-column:1/-1;text-align:center;padding:50px;color:var(--muted)'>Хоол олдсонгүй 😕</p>";
+        return;
+    }
+
+    list.forEach(product => {
+
+        productList.innerHTML += `
+
+            <div class="product">
+
+                <div class="product-image">
+                    <img src="${product.image}"
+                    alt="${product.name}"
+                    loading="lazy"
+                    onerror="this.src='https://placehold.co/500x350?text=FOODGO'">
+
+                    ${product.badge ? `<span class="badge">${product.badge}</span>` : ""}
+                </div>
+
+                <div class="product-info">
+
+                    <h3>${product.name}</h3>
+
+                    <p class="product-description">
+                        ${product.description}
+                    </p>
+
+                    <div class="product-bottom">
+
+                        <span class="price">
+                            ${formatPrice(product.price)}
+                        </span>
+
+                        <button class="add-btn"
+                        onclick="addToCart(${product.id})">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        `;
+    });
+
+}
+
+
+function filterCategory(category, button) {
+
+    currentCategory = category;
+
+    document.querySelectorAll(".category").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    searchProducts();
+}
+
+
+function searchProducts() {
+
+    const keyword =
+    document.getElementById("searchInput").value.toLowerCase();
+
+    let filtered = products.filter(product => {
+
+        const matchesCategory =
+        currentCategory === "all" ||
+        product.category === currentCategory;
+
+        const matchesSearch =
+        product.name.toLowerCase().includes(keyword) ||
+        product.description.toLowerCase().includes(keyword);
+
+        return matchesCategory && matchesSearch;
+
+    });
+
+    renderProducts(filtered);
+}
+
+
+function addToCart(id) {
+
+    const product = products.find(p => p.id === id);
+
+    const existing = cart.find(item => item.id === id);
+
+    if(existing) {
+        existing.quantity++;
+    } else {
+        cart.push({...product, quantity:1});
+    }
+
+    updateCart();
+
+}
+
+
+function changeQuantity(id, amount) {
+
+    const item = cart.find(item => item.id === id);
+
+    if(!item) return;
+
+    item.quantity += amount;
+
+    if(item.quantity <= 0) {
+        cart = cart.filter(item => item.id !== id);
+    }
+
+    updateCart();
+}
+
+
+function removeItem(id) {
+
+    cart = cart.filter(item => item.id !== id);
+
+    updateCart();
+}
+
+
+function updateCart() {
+
+    const cartItems = document.getElementById("cartItems");
+    const cartTotal = document.getElementById("cartTotal");
+
+    const count = cart.reduce((sum,item) => sum + item.quantity,0);
+
+    document.getElementById("cartCount").textContent = count;
+
+    if(cart.length === 0) {
+
+        cartItems.innerHTML = `
+            <div class="empty-cart">
+                <div style="font-size:55px">🛒</div>
+                <h3>Таны сагс хоосон байна</h3>
+                <p>Дуртай хоолоо сонгоорой.</p>
+            </div>
+        `;
+
+        cartTotal.style.display = "none";
+        document.getElementById("checkout").style.display = "none";
+
+        return;
+    }
+
+    cartTotal.style.display = "block";
+
+    cartItems.innerHTML = "";
+
+    cart.forEach(item => {
+
+        cartItems.innerHTML += `
+
+            <div class="cart-item">
+
+                <img src="${item.image}" alt="${item.name}">
+
+                <div class="cart-item-info">
+
+                    <h4>${item.name}</h4>
+
+                    <p>${formatPrice(item.price * item.quantity)}</p>
+
+                    <div class="quantity">
+
+                        <button onclick="changeQuantity(${item.id},-1)">−</button>
+
+                        <span>${item.quantity}</span>
+
+                        <button onclick="changeQuantity(${item.id},1)">+</button>
+
+                    </div>
+
+                </div>
+
+                <button class="remove-btn"
+                onclick="removeItem(${item.id})">✕</button>
+
+            </div>
+
+        `;
+
+    });
+
+    const subtotal = cart.reduce(
+        (sum,item) => sum + item.price * item.quantity,0
+    );
+
+    const delivery = 5000;
+
+    document.getElementById("subtotal").textContent =
+    formatPrice(subtotal);
+
+    document.getElementById("total").textContent =
+    formatPrice(subtotal + delivery);
+
+}
+
+
+function openCart() {
+
+    document.getElementById("cartPanel").classList.add("open");
+    document.getElementById("overlay").classList.add("open");
+
+}
+
+
+function closeCart() {
+
+    document.getElementById("cartPanel").classList.remove("open");
+    document.getElementById("overlay").classList.remove("open");
+
+}
+
+
+function showCheckout() {
+
+    document.getElementById("checkout").style.display = "block";
+
+}
+
+
+function placeOrder() {
+
+    if(cart.length === 0) {
+        alert("Таны сагс хоосон байна.");
+        return;
+    }
+
+    const name = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+    const address = document.getElementById("customerAddress").value.trim();
+
+    if(!name || !phone || !address) {
+        alert("Бүх мэдээллээ бүрэн бөглөнө үү!");
+        return;
+    }
+
+    const subtotal = cart.reduce(
+        (sum,item) => sum + item.price * item.quantity,0
+    );
+
+    const total = subtotal + 5000;
+
+    alert(
+        "Захиалга амжилттай бүртгэгдлээ! 🎉\n\n" +
+        "Нэр: " + name + "\n" +
+        "Утас: " + phone + "\n" +
+        "Хаяг: " + address + "\n" +
+        "Нийт төлбөр: " + formatPrice(total) +
+        "\n\nЭнэ бол демо захиалга бөгөөд бодит хүргэлт үүсгэхгүй."
+    );
+
+    cart = [];
+    updateCart();
+
+    document.getElementById("customerName").value = "";
+    document.getElementById("customerPhone").value = "";
+    document.getElementById("customerAddress").value = "";
+
+    closeCart();
+
+}
+
+
+function toggleTheme() {
+
+    document.body.classList.toggle("dark");
+
+}
+
+
+renderProducts();
+updateCart();
+
+</script>
+
+</body>
+</html>
